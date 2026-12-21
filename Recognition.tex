@@ -1,0 +1,475 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\providecommand{\capt}[2]{\par\nobreak\smallskip{\centering\small\textbf{#1.} #2\par}\medskip}
+
+\newcommand{\cln}{\textsf{NP}}
+\newcommand{\cld}{\textsf{DP}}
+\newcommand{\coN}{\textsf{coNP}}
+\newcommand{\blockS}{\mathsf{S}}
+\newcommand{\blockF}{\mathsf{F}}
+\newcommand{\blockD}{\mathsf{D}}
+\newcommand{\bs}{\blockS}
+\newcommand{\bfw}{\blockF}
+\newcommand{\bd}{\blockD}
+
+\begin{document}
+\paperheading{Cubicality and Minimal Noncubicality\\of Cubic Bipartite Graphs}{Cubicality and Minimal Noncubicality of Cubic Bipartite Graphs}
+
+\paperabstract{A graph is cubical if it is isomorphic to a subgraph of a hypercube. A graph is cube-critical if it is not cubical but every proper subgraph of it is cubical. In this paper, we prove that deciding whether a connected cubic bipartite graph is cubical is \cln-complete and deciding whether it is cube-critical is \cld-complete. Both results follow from the same linear-size construction, which preserves 3-colorability and its minimal failure under edge deletion.}{hypercube, cubical graph, cube-critical graph, matching cut, graph recognition}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. The $d$-dimensional hypercube $Q_d$ has vertex set $\{0,1\}^d$, where two vertices are adjacent if and only if they differ in exactly one coordinate. A graph $G$ is \emph{cubical} if there is an injective map from $V(G)$ to $V(Q_d)$ preserving adjacency for some $d$. We call such a map an \emph{embedding} of $G$ in $Q_d$. Nonadjacent vertices of $G$ may be mapped to adjacent vertices. We say that $G$ is \emph{cube-critical} if $G$ is not cubical and every proper subgraph of $G$ is cubical.
+
+Garey and Graham~\cite[Question~(6)]{GG} asked about the complexity of recognizing cubical graphs and cube-critical graphs. Livingston and Stout~\cite[Section~2.1]{LS} reported the hardness of recognizing cubical graphs of maximum degree four and asked about graphs of maximum degree three. For maximum degree at most two, a graph is cubical if and only if it is bipartite. Indeed, a path can use a new coordinate on each edge, and an even cycle of length $2k\geq4$ can be embedded by changing coordinates $1,\ldots,k$ twice in this order. Apart from the two common endpoints, the two halves of the cycle give nonempty proper initial and final segments of $[k]$, respectively. Different components can be distinguished by extra coordinates constant on each component.
+
+Let $\cld=\{A\cap B:A\in\cln,\ B\in\coN\}$. In this paper, all reductions are polynomial-time many-one reductions. We prove the following result.
+
+\begin{theorem}\label{decision}
+For connected cubic bipartite graphs, deciding cubicality is \cln-complete and deciding cube-criticality is \cld-complete.
+\end{theorem}
+
+We say that a graph $G$ is \emph{minimally non-3-colorable} if it is not 3-colorable but $G-e$ is 3-colorable for every $e\in E(G)$. Burjons, Frei, Hemaspaandra, Komm and Wehner~\cite[Theorem~7]{BFHKW} proved that recognizing such graphs is \cld-complete. We use this result and the \cln-completeness of 3-colorability~\cite[Lemma~3]{BFHKW}. The following theorem gives a common reduction for the two problems.
+
+\begin{theorem}\label{reduction}
+For each connected graph $G$ with $\delta(G)\geq3$, we can construct in linear time a connected cubic bipartite graph $H(G)$ on $1016|V(G)|+682|E(G)|-1530$ vertices such that
+\begin{enumerate}[label=\rm(\roman*)]
+\item $H(G)$ is cubical if and only if $G$ is 3-colorable.
+\item $H(G)$ is cube-critical if and only if $G$ is minimally non-3-colorable.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{decision}} assuming \textbf{Theorem~\ref{reduction}}]
+In an embedding of a connected graph of order $n$, each nonconstant coordinate changes on some edge of a fixed spanning tree. Since an edge changes only one coordinate, deleting constant coordinates leaves at most $n-1$ coordinates. For a disconnected graph we may embed the components separately and distinguish them by extra coordinates. Thus cubicality belongs to \cln. For cube-criticality, noncubicality is a \coN{} condition. The absence of isolated vertices and the existence of embeddings after every single edge deletion can be checked together in \cln. These conditions suffice, since in a graph without isolated vertices every proper subgraph omits an edge. A cube-critical graph has no isolated vertex, as an isolated vertex could be added to an embedding using a new coordinate. Hence cube-criticality belongs to \cld.
+
+For 3-colorability, repeatedly delete vertices of degree at most two. A 3-coloring of the remaining graph extends in reverse order, since at most two colors are forbidden at each deleted vertex. If no vertices remain, return $Q_3$. Otherwise join the remaining components by bridges to form a connected graph. Permuting colors within each successive component makes the ends of its joining bridge different. Thus we obtain an equivalent connected instance of minimum degree at least three.
+
+For minimal non-3-colorability, discard isolated vertices. An empty graph is 3-colorable. If the remaining graph is disconnected and not 3-colorable, deleting an edge in a component other than a non-3-colorable one leaves a non-3-colorable graph. If a vertex has degree one or two, any 3-coloring after deleting an incident edge gives a 3-coloring of the graph by recoloring that vertex. Thus in these cases we may return the negative instance $Q_3$. In all other cases the graph already satisfies the hypotheses of \textbf{Theorem~\ref{reduction}}. Applying that theorem proves both hardness assertions.
+\end{proof}
+
+We next describe the idea of the construction. An ordered edge in a hypercube determines a coordinate and a direction of change in that coordinate. We use two small graphs at each vertex of $G$ to choose one of three such signed coordinates. A third type of graph compares the choices at adjacent vertices. To use a choice at several edges, we distribute it along a tree by means of ladders and a graph with three specified edges. The main point in proving (ii) is to realize different choices on the branches when a single edge of this tree construction is deleted.
+
+\section{Embeddings of the Three Blocks}
+
+We identify a binary string with the set of its nonzero coordinates. For two sets $U,V$, write $U+V$ for their symmetric difference, and write $U+p$ for $U+\{p\}$. If an ordered edge $(u,v)$ has labels $U,V$ with $V=U+p$, then its \emph{signed coordinate} is $+p$ if $p\notin U$ and $-p$ otherwise. The ordering is used only to specify the sign.
+
+\begin{lemma}\label{cuts}
+A connected graph is cubical if and only if its edge set has a partition into nonempty matching cuts such that every pair of distinct vertices is separated by at least one of the cuts.
+\end{lemma}
+
+\begin{proof}
+In an embedding, each nonconstant coordinate defines a cut. Two edges of the same cut cannot have a common endpoint, since their other endpoints would have the same label. Each edge belongs to exactly one cut, and injectivity gives the separation condition. Conversely, choose one side of each cut and label a vertex by the set of chosen sides containing it. Separation gives distinct labels and the partition ensures that adjacent vertices differ in exactly one coordinate.
+\end{proof}
+
+The three graphs used below are denoted by $\bs,\bfw,\bd$ and are called blocks. Each block has left vertices $0,\ldots,h-1$ and right vertices $h,\ldots,2h-1$. In the third column below, successive groups of digits give the neighbors of the right vertices in increasing order. We call the ordered edges in the last column \emph{ports}. They are directed from left to right for the purpose of reading their signed coordinates. Their endpoints are distinct and are precisely the vertices of degree two. All other vertices have degree three.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Block & $h$ & Left neighbors of successive right vertices & Ports in order\\
+\midrule
+$\bs$ &8&\texttt{01 23 45 067 267 146 357 024}&$(1,8),(3,9),(5,10)$\\
+$\bfw$ &9&\texttt{01 23 45 026 047 368 167 578 248}&$(1,9),(3,10),(5,11)$\\
+$\bd$ &7&\texttt{01 23 456 045 246 135 136}&$(0,7),(2,8)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{local}
+The following restrictions hold in any embedding, and the indicated choices can be realized in a suitable hypercube.
+\begin{enumerate}[label=\rm(\roman*)]
+\item In $\bs$, the first two ports have distinct coordinates and the third has the signed coordinate of one of them. Both choices occur. In $\bfw$, the three signed coordinates are equal, and such an embedding exists.
+\item In $\bd$, the signed coordinates are different. Any two distinct coordinates can be realized with positive signs. For either choice of a port with labels $(U,V)$, let $q$ be the coordinate of the other port. When the coordinates are distinct and positive, the $q$-bit of $U,V$ can be prescribed as zero or one. If it is zero, we may also require that $V+q$ is not used as a label.
+\item Delete any one edge of a block. If it is a port $(u,v)$, add a path $u,s,t,v$ with new internal vertices and replace the port by $(s,t)$. The resulting graph admits an embedding with all ports positive in which the port coordinates are pairwise distinct for $\bs$, not all equal for $\bfw$, and equal for $\bd$.
+\end{enumerate}
+All the required embeddings can be chosen to use at most seven coordinates.
+\end{lemma}
+
+\begin{proof}
+By \textbf{Lemma~\ref{cuts}}, it suffices for the necessity assertions to consider separating partitions into matching cuts. Since each block is connected, the edges of a cut determine its two sides up to interchange. Indeed, along a path starting at vertex 0 we change sides exactly at the edges of the cut. We may thus represent each cut by its side not containing 0. Complementing a coordinate changes all signs in that coordinate simultaneously, so equality of signed coordinates is preserved.
+
+For each block, list the nonempty subsets $A$ of its vertices other than 0 for which $\delta(A)$ is a matching. Initially let $R$ consist of all edges. For $R\neq\emptyset$, take the first edge $f$ of $R$ in lexicographic order. For every listed $A$ with $f\in\delta(A)\subseteq R$, record $A$ and continue with $R\setminus\delta(A)$. When $R=\emptyset$, test whether the recorded sets separate every pair of vertices. Each partition occurs exactly once, since precisely one cut in it contains the chosen edge at each stage.
+
+The numbers and the resulting signed coordinates are given in Appendix~\ref{app:blocks}. In particular, two separating partitions for $\bd$ give opposite signs in the same coordinate. Thus it is necessary to distinguish the two signs in (ii). The explicit labels in Appendices~\ref{app:blocks} and~\ref{app:deletions} prove all the existence assertions. Permuting coordinates and complementing individual bits gives the stated choices of coordinates and signs.
+\end{proof}
+
+\section{The Construction and Its Embedding}\label{construct}
+
+Let $G$ be a connected graph with minimum degree at least three. We use three symbols $a,b,c$ for the colors and two further symbols $t_w,x_w$ for each $w\in V(G)$. We first describe the graph $H(G)$. The symbols refer to the ports and will subsequently be assigned signed coordinates.
+
+For each $w$, take two copies of $\bs$ and label their ports, in order, by
+\[
+(a,b,t_w),\qquad(t_w,c,x_w).
+\]
+We call them the two selectors at $w$. For each $wu\in E(G)$, take a copy of $\bd$ with ports labeled $x_w,x_u$, in either order. Thus each occurrence of a symbol is a port of a specified block.
+
+For each symbol, take a tree whose leaves are the occurrences of the symbol and whose internal vertices all have degree three. If there are two occurrences, join them by an edge. Otherwise, the internal vertices can be chosen to form a path. At each internal vertex place a copy of $\bfw$ and assign its three ports bijectively to the three incident tree edges. A tree edge now has a specified port at each end.
+
+For each tree edge, join its two ports by a ladder of length 80. Its columns are the rungs $U_jV_j$, $0\leq j\leq80$, and its rows have edges $U_jU_{j+1}$ and $V_jV_{j+1}$ for $0\leq j<80$. The end rungs are the two ports in the prescribed order, each counted just once. All internal vertices of different ladders are distinct and new. Figure~\ref{fig:network} shows the construction at a vertex of degree three.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,block/.style={draw=teal,fill=water,minimum width=1.15cm,minimum height=1.1cm,rounded corners=2pt},font=\small]
+\node[block](A) at (0,0){$\bs$};
+\node[block](B) at (2.3,0){$\bs$};
+\node[block](F) at (4.7,0){$\bfw$};
+\node[block](G) at (6.9,-.72){$\bfw$};
+\node[block,minimum height=.76cm](D) at (9.1,1.31){$\bd$};
+\node[block,minimum height=.76cm](E) at (9.1,0){$\bd$};
+\node[block,minimum height=.76cm](H) at (9.1,-1.38){$\bd$};
+\draw[teal,line width=1pt](-1.6,.32)node[left]{$a$}--(-.575,.32);
+\draw[teal,line width=1pt](-1.6,-.32)node[left]{$b$}--(-.575,-.32);
+\draw[teal,line width=1pt](A.east)--node[above]{$t_w$}(B.west);
+\draw[teal,line width=1pt](1.2,-1.1)node[left]{$c$}--(2.3,-1.1)--(B.south);
+\draw[teal,line width=1pt](B.east)--node[above]{$x_w$}(F.west);
+\draw[teal,line width=1pt](F.north)--(4.7,1.31)--(D.west);
+\draw[teal,line width=1pt](F.east)--(G.west);
+\draw[teal,line width=1pt](7.475,-.43)--(E.west);
+\draw[teal,line width=1pt](7.475,-1.01)--(H.west);
+\draw[teal,line width=1pt](D.east)--(10.65,1.31)node[right]{$x_u$};
+\draw[teal,line width=1pt](E.east)--(10.65,0)node[right]{$x_y$};
+\draw[teal,line width=1pt](H.east)--(10.65,-1.38)node[right]{$x_z$};
+\end{tikzpicture}
+\caption{The two selectors at $w$ and the tree for $x_w$ when $N_G(w)=\{u,y,z\}$. Each line denotes a ladder.}
+\label{fig:network}
+\end{figure}
+
+Every port is used exactly once. Thus all vertices have degree three. Each ladder joins different blocks and has even length, so the bipartitions of all blocks extend to a bipartition of $H(G)$, with the first endpoint of every port on the left. The graph is simple and connected, since the blocks are connected and the comparisons join the selectors according to the edges of $G$.
+
+Put $v=|V(G)|$ and $m=|E(G)|$. A tree with $r$ leaves and all internal degrees three has $r-2$ internal vertices and $2r-3$ edges, by the degree sum formula. There are $2v+3$ symbols and $6v+2m$ occurrences. Summing over the trees gives $2v+2m-6$ copies of $\bfw$ and $6v+4m-9$ ladders. Hence
+\[
+|V(H(G))|=32v+14m+18(2v+2m-6)+158(6v+4m-9)=1016v+682m-1530.
+\]
+The blocks and the length of each ladder are fixed, so the construction takes linear time.
+
+In any embedding of a square, opposite edges change the same coordinate. Indeed, each coordinate changes an even number of times on the square, and two consecutive edges change different coordinates by injectivity. In the two rows of a ladder, corresponding rungs therefore have the same signed coordinate when read from the first row to the second. By \textbf{Lemma~\ref{local}}(i), the three ports of each $\bfw$ agree. Following the tree shows that all occurrences of a symbol have the same signed coordinate.
+
+It follows from the two selectors that $t_w$ takes the value of $a$ or $b$, and $x_w$ takes the value of $t_w$ or $c$. By \textbf{Lemma~\ref{local}}(ii), $x_w$ and $x_u$ have different signed coordinates whenever $wu\in E(G)$. Thus $w\mapsto x_w$ gives a proper coloring with at most three colors, even if some of $a,b,c$ coincide.
+
+We need the following lemma both for the converse and for the embeddings after an edge deletion.
+
+\begin{lemma}\label{wire}
+Suppose that some disjoint connected bipartite graphs have been embedded in a hypercube. Suppose that we are to join specified edges of different graphs by ladders, and that the two end rungs of each ladder have the same positive signed coordinate. Assume that the bipartitions extend to the graph with all the ladders added. If the original labels have size at most $b$ and each ladder has length at least $2b+6$, then, after adding coordinates constant on each of the original graphs, we can extend the embeddings to the whole graph.
+\end{lemma}
+
+\begin{proof}
+Give each graph a new coordinate which is one on that graph and zero elsewhere. This separates the graphs. Use one further coordinate to make the parities of the label sizes agree with the given bipartition. This coordinate may be taken constant on each graph, since the parity changes along each edge and the graph is connected.
+
+Consider a ladder of length $\ell$ with end labels $(S,S+p)$ and $(T,T+p)$. Then $p\notin S\cup T$. Put $d=|S+T|$. The new coordinates give $1\leq d\leq2b+4$ and $d\equiv\ell\pmod 2$. Thus $k=\frac{\ell-d}{2}$ is a positive integer.
+
+Starting at $S$, add $k$ new coordinates one at a time, change the $d$ coordinates in $S+T$ in any order, and remove the $k$ new coordinates in reverse order. This gives a path of length $\ell$ to $T$. Its initial and final segments have distinct restrictions $S$ and $T$ to the old coordinates, and its middle segment is a shortest path on these coordinates. Hence all labels on the path are distinct. Add $p$ to each label to obtain the other row. The two rows are disjoint, and every internal vertex has a new coordinate reserved for this ladder. Choosing these coordinates separately for each ladder proves the lemma.
+\end{proof}
+
+Conversely, given a 3-coloring of $G$, represent the colors by three distinct positive coordinates $a,b,c$. Put $x_w$ equal to the color of $w$ and put $t_w=x_w$ if $x_w\neq c$ and $t_w=a$ otherwise. By \textbf{Lemma~\ref{local}}, each block admits an embedding with the prescribed values on the ports. Take all other coordinates of each block outside the set of coordinates reserved for the symbols. Since each block uses at most seven coordinates, \textbf{Lemma~\ref{wire}} applies with $b=7$. We have proved
+\begin{equation}\label{equiv}
+H(G)\text{ is cubical}\quad\Longleftrightarrow\quad G\text{ is 3-colorable}.
+\end{equation}
+
+\section{Embeddings after an Edge Deletion}
+
+Suppose that $G$ is minimally non-3-colorable. For every edge $wu$, the ends $w,u$ have the same color in any 3-coloring of $G-wu$, since otherwise the coloring is also proper in $G$. Moreover, $G-w$ is 3-colorable for every vertex $w$, by restricting a coloring of $G-wu$ for any $u\in N_G(w)$. We use only positive signed coordinates in constructing the embeddings below.
+
+\subsection{The coordinates at the ports}
+
+When a port itself is deleted, include the first cell of its ladder in the block. The other three edges of this cell form the path in \textbf{Lemma~\ref{local}}(iii). The new port is the next rung, so the remaining ladder has length 79. This convention applies to all three types of blocks.
+
+If an edge of the copy of $\bd$ at $wu$ is deleted, choose a 3-coloring of $G-wu$. The two ports of this copy are assigned the same coordinate, as allowed by \textbf{Lemma~\ref{local}}(iii). All other comparisons hold. If an edge of a selector at $w$ is deleted, choose a 3-coloring of $G-w$ and assign $x_w$ a new coordinate $d$. For a deletion in the first selector use $(a,b,d)$ and $(d,c,d)$, and for a deletion in the second use $(a,b,a)$ and $(a,c,d)$. Thus the three coordinates are distinct in the affected selector, the other selector satisfies (i), and each comparison at $w$ uses distinct coordinates. In either case \textbf{Lemma~\ref{wire}} completes the embedding.
+
+A deletion in $\bfw$ and a deletion in the interior of a ladder have the same effect on the choice of coordinates. In the first case, remove the corresponding internal vertex of the tree. Choose an embedding of the affected block as in \textbf{Lemma~\ref{local}}(iii), and group the three branches according to equality of their port coordinates. In the second case, remove the tree edge corresponding to the ladder and take each component as one group. Every branch contains a leaf. Thus the occurrences of the symbol are partitioned into two or three nonempty groups.
+
+\begin{lemma}\label{groups}
+Suppose that the occurrences of one symbol are partitioned into two or three nonempty groups. We can give all occurrences in each group the same positive coordinate and different groups distinct coordinates so that every selector and every comparison satisfies \textbf{Lemma~\ref{local}}(i) and (ii), respectively. All occurrences of every other symbol can be assigned a common value for that symbol.
+\end{lemma}
+
+\begin{proof}
+Suppose first that the symbol is $a,b$ or $c$. Its occurrences correspond to the vertices of $G$. Since $G$ is connected, some edge $wu$ joins distinct groups. In a 3-coloring of $G-wu$, name the common color of $w,u$ after the given symbol. Replace this color in each group by a different coordinate, avoiding the other two colors. Compute $t_v,x_v$ at each vertex using its own three colors as in \textbf{Section~\ref{construct}}. Previously different colors remain different and the colors at $w,u$ are now different.
+
+For $x_w$, let the group containing the second selector at $w$ retain the color of $w$. Choose a comparison at $wu$ in a different group and start with a 3-coloring of $G-wu$. Give the remaining groups distinct new coordinates outside the three colors. The comparison at $wu$ is now satisfied. Every other comparison at $w$ either retains its two different colors or uses a new coordinate at $w$.
+
+Finally, $t_w$ occurs only in the two selectors at $w$. Take a 3-coloring of $G-w$, choose a new coordinate $d$, and assign the two selectors $(a,b,a)$ and $(d,c,d)$. Thus the occurrences of $t_w$ are different and all comparisons at $w$ hold.
+\end{proof}
+
+For a deletion in $\bfw$, the partition in \textbf{Lemma~\ref{groups}} was chosen to agree with the equality pattern of a particular embedding of the affected block. Rename the coordinates of this embedding accordingly. All remaining ladders now have equal signed coordinates at their ends, so \textbf{Lemma~\ref{wire}} applies.
+
+\subsection{A missing edge of a ladder}
+
+Suppose that one row edge or one internal rung of a ladder is deleted. Apply \textbf{Lemma~\ref{groups}} to the two components of the corresponding tree with this edge removed. Starting at the end of the ladder nearer the deletion, reverse the order of the columns if necessary, keeping the two rows in their original order. Denote the two different positive rung coordinates at the near and far ends by $p$ and $q$. Let $(U,V)$ be the labels of the near port, where $V=U+p$.
+
+We first check that the common $q$-bit of $U,V$ can be prescribed to be $h\in\{0,1\}$. When $h=0$, we also require that $V+q$ be unused in the near block. This is immediate if $q$ is not a port coordinate of the near block, since we may choose all auxiliary coordinates outside the symbol coordinates and take bit $q$ constant. This applies to $\bfw$, where all port coordinates are $p$. For a split of $a,b$ or $c$, a selector uses only its own group's three colors. For a split of $x_w$, a selector using $x_w$ belongs to the group retaining the color of $w$. For a split of $t_w$, the two selectors use disjoint sets of coordinates. In each case a near selector can avoid $q$. If the near block is $\bd$ and its other port uses $q$, apply \textbf{Lemma~\ref{local}}(ii).
+
+Let $s$ be the number of intact cells before the deletion. We have $s\leq39$, since we chose the nearer end. Use six new coordinates to extend the two rows through the first $s$ cells. For $0\leq j\leq s$, translate both labels of the first rung by the $j$th word of the reflected binary Gray code, starting with the zero word. This word is the bitwise exclusive or of $j$ and $\lfloor\frac{j}{2}\rfloor$. The words are distinct, since the digits of $j$ can be recovered successively starting at the highest digit. In passing from $j$ to $j+1$, the changed digits of $j$ form a final string, and taking the exclusive or with the shifted word cancels all but the first of these changes. Thus consecutive columns are joined by edges of the cube. Write $(U,V)$ again for the last intact rung before the deletion. The vacancy of $V+q$ when $h=0$ is preserved, since different columns have distinct Gray code words.
+
+Let $z$ be a new coordinate. If one row edge is missing and the first row survives, take $h=0$ and use $(U+z,U+z+q)$ for the next column. If the second row survives, take $h=1$ and use $(V+z+q,V+z)$. In either case the surviving row edge changes $z$ and the next rung changes $q$ positively.
+
+If an internal rung is missing, take $h=0$. Use $(U+z,V+q)$ at the missing rung and $(V+z,V+q+z)$ at the following rung, as in Figure~\ref{fig:rung}. The first row changes $z$ and then $p$, and the second row changes $q$ and then $z$. The only new label without $z$ is $V+q$, which is available by construction. Since $p\neq q$, the labels containing $z$ are distinct. The last rung changes $q$ positively.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,pt/.style={circle,fill=navy,inner sep=1.9pt}]
+\foreach \i/\x/\p/\q in {0/0/U/V,1/3.8/{U+z}/{V+q},2/7.6/{V+z}/{V+q+z}}{
+\node[pt,label=above:{$\p$}](u\i) at (\x,0){};
+\node[pt,label=below:{$\q$}](v\i) at (\x,-1.2){};
+}
+\draw[teal,thick] (u0)--(v0) node[midway,left]{$p$};
+\draw[teal,thick] (u2)--(v2) node[midway,right]{$q$};
+\draw[ember,dashed] (u1)--(v1) node[midway,right,font=\sffamily\small]{deleted};
+\draw[thick] (u0)--node[midway,above]{$z$}(u1)--node[midway,above]{$p$}(u2);
+\draw[thick] (v0)--node[midway,below]{$q$}(v1)--node[midway,below]{$z$}(v2);
+\end{tikzpicture}
+\caption{The labels at a missing internal rung and its two neighboring rungs.}
+\label{fig:rung}
+\end{figure}
+
+Include this initial part of the ladder in the near block. If the missing edge is a row edge, there are $79-s$ remaining cells, and if it is a rung, there are $78-s$. In both cases at least 39 cells remain. Each label before adding the coordinates in \textbf{Lemma~\ref{wire}} has size at most $7+1+6+1=15$, accounting for the block, the possible extra coordinate $q$, the Gray code and $z$. Since $39\geq2\cdot15+6$, that lemma completes the embedding.
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{reduction}}]
+The order and the other properties of $H(G)$ were established in \textbf{Section~\ref{construct}}, and (i) is~\eqref{equiv}. If $G$ is minimally non-3-colorable, then $H(G)$ is noncubical by (i). We have shown that every single edge deletion leaves a cubical graph. Since $H(G)$ has no isolated vertices, it is cube-critical.
+
+Conversely, suppose that $H(G)$ is cube-critical. By (i), $G$ is not 3-colorable. Fix $wu\in E(G)$ and delete the nonport edge $(4,9)$ in the copy of $\bd$ corresponding to $wu$. In an embedding of the resulting graph, all ladders, all selectors, all copies of $\bfw$ and all comparisons other than the one for $wu$ remain intact. Thus the argument of \textbf{Section~\ref{construct}} gives a 3-coloring of $G-wu$. Since $wu$ was arbitrary, this proves (ii).
+\end{proof}
+
+\appendix
+\section{Finite Verification of the Blocks}\label{app:blocks}
+
+For a separating partition obtained in the proof of \textbf{Lemma~\ref{local}}, number the port coordinates in order of first appearance. A bar denotes a sign opposite to that of the first occurrence of the same coordinate. For example, $1\bar1$ means that the two ports use the same coordinate with opposite signs. The initial enumeration considers at most $2^{17}-1$ nonempty subsets, since vertex 0 is excluded.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrl}
+\toprule
+Block & Matching cuts & Partitions & Separating & Patterns and multiplicities\\
+\midrule
+$\bs$&84&13&2&$121$ once, $122$ once\\
+$\bfw$&160&66&38&$111$ in all cases\\
+$\bd$&28&6&6&$12$ four times, $1\bar1$ twice\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each block, the following rows give the labels of vertices $0,1,\ldots,2h-1$ in hexadecimal notation. Each pair of hexadecimal digits represents one vertex.
+
+\begin{center}
+\small\ttfamily
+\begin{tabular}{@{}ll@{}}
+\toprule
+S & 00 09 06 14 0A 0C 03 05 08 16 0E 01 07 0B 04 02\\
+S & 00 09 06 0C 0A 0F 03 05 08 04 0E 01 07 0B 0D 02\\
+F & 00 0C 03 17 0A 1E 05 06 0F 08 13 1A 01 02 07 04 0E 0B\\
+D & 09 00 0F 03 0C 05 06 08 0B 04 0D 0E 01 02\\
+D & 09 00 0F 03 0C 05 06 08 07 04 0D 0E 01 02\\
+D & 0C 00 0A 03 0F 05 06 08 0B 07 0D 0E 01 02\\
+D & 0C 00 0A 03 0F 05 06 04 0B 07 0D 0E 01 02\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $\bd$, complement the necessary bits in each row to make both port signs positive. In the four rows for $\bd$, the bit of the other coordinate on the first port is $1,0,0,0$, respectively, and the third row leaves $V+q$ unused. For the second port, the corresponding bits are $0,0,1,0$, and the first row leaves $V+q$ unused. Thus either port can serve as the near port in the construction.
+
+\section{Embeddings after a Block Edge Deletion}\label{app:deletions}
+
+In the following tables, the first column specifies the block, the second the deleted edge and the third the coordinates of the ports in order. The digits $1,2,3$ stand for positive changes with masks $1,2,4$, respectively. For a deleted port, the labels of the two new vertices are appended in the order in which they occur on the replacement path. To verify a row, check that all its entries are distinct and that the bitwise exclusive or of the labels on each remaining edge is a power of two. On each port the label at its second endpoint minus the label at its first endpoint must be the indicated mask. All labels use at most seven coordinates.
+
+\subsection{The selectors and the comparisons}
+
+\begin{center}
+\fontsize{9.7}{11.3}\selectfont
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}ccc>{\ttfamily}l@{}}
+\toprule
+Block & Lost & Pattern & \textnormal{Labels in vertex order, in hexadecimal}\\
+\midrule
+$\mathsf{S}$ & 0--8 & $123$ & 05 0A 03 11 0F 09 06 00 0B 13 0D 04 02 0E 01 07\\
+$\mathsf{S}$ & 1--8 & $123$ & 05 0C 03 11 06 00 0F 09 15 13 04 0D 0B 0E 01 07 1C 1D\\
+$\mathsf{S}$ & 2--9 & $123$ & 03 0A 05 11 0F 09 06 00 0B 13 0D 02 04 0E 01 07\\
+$\mathsf{S}$ & 3--9 & $123$ & 01 10 0D 29 15 19 04 08 11 0F 1D 00 0C 14 09 05 2D 2F\\
+$\mathsf{S}$ & 4--10 & $123$ & 05 0C 03 09 0F 11 06 00 0D 0B 15 04 02 0E 01 07\\
+$\mathsf{S}$ & 5--10 & $123$ & 01 04 0B 0D 07 19 02 08 05 0F 17 00 0A 06 09 03 1B 1F\\
+$\mathsf{S}$ & 0--11 & $123$ & 13 16 02 08 07 0B 04 01 17 0A 0F 05 00 06 09 03\\
+$\mathsf{S}$ & 6--11 & $123$ & 07 16 0B 19 0E 08 02 01 17 1B 0C 05 03 06 09 0F\\
+$\mathsf{S}$ & 7--11 & $123$ & 05 00 0F 09 0C 18 06 0A 01 0B 1C 07 0E 04 08 0D\\
+$\mathsf{S}$ & 2--12 & $123$ & 05 14 0F 1D 0C 18 00 09 15 1F 1C 01 08 04 19 0D\\
+$\mathsf{S}$ & 6--12 & $123$ & 07 16 1F 19 0E 08 04 0D 17 1B 0C 05 1D 06 09 0F\\
+$\mathsf{S}$ & 7--12 & $123$ & 07 04 0B 19 0E 08 02 01 05 1B 0C 03 0A 06 09 0F\\
+$\mathsf{S}$ & 1--13 & $123$ & 05 14 03 11 0F 09 06 00 15 13 0D 04 02 0E 01 07\\
+$\mathsf{S}$ & 4--13 & $123$ & 05 0C 03 09 17 11 06 00 0D 0B 15 04 02 0E 01 07\\
+$\mathsf{S}$ & 6--13 & $123$ & 03 06 0A 18 0F 1B 00 09 07 1A 1F 01 08 0E 19 0B\\
+$\mathsf{S}$ & 3--14 & $123$ & 03 12 0F 09 17 1B 06 0A 13 0B 1F 02 0E 16 1A 07\\
+$\mathsf{S}$ & 5--14 & $123$ & 07 04 1F 15 0D 19 0E 16 05 17 1D 06 1E 0C 14 0F\\
+$\mathsf{S}$ & 7--14 & $123$ & 07 04 1F 15 0D 19 0E 16 05 17 1D 06 1E 0C 11 0F\\
+$\mathsf{S}$ & 0--15 & $123$ & 15 16 02 08 07 0B 04 01 17 0A 0F 05 00 06 09 03\\
+$\mathsf{S}$ & 2--15 & $123$ & 07 04 1A 19 0E 08 02 0B 05 1B 0C 03 0A 06 09 0F\\
+$\mathsf{S}$ & 4--15 & $123$ & 03 00 0F 09 0C 18 06 0A 01 0B 1C 02 0E 04 08 07\\
+\midrule
+$\mathsf{D}$ & 0--7 & $11$ & 1A 01 0E 07 08 02 04 09 0F 00 0A 0C 03 05 18 19\\
+$\mathsf{D}$ & 1--7 & $11$ & 1A 07 08 01 0E 02 04 1B 09 06 0A 0C 03 05\\
+$\mathsf{D}$ & 2--8 & $11$ & 08 01 1C 07 0E 02 04 09 0F 06 0A 0C 03 05 1E 1F\\
+$\mathsf{D}$ & 3--8 & $11$ & 08 01 1C 07 0E 02 04 09 1D 06 0A 0C 03 05\\
+$\mathsf{D}$ & 4--9 & $11$ & 08 01 16 07 0E 02 04 09 17 00 0A 06 03 05\\
+$\mathsf{D}$ & 5--9 & $11$ & 08 01 16 07 0E 02 04 09 17 0C 0A 06 03 05\\
+$\mathsf{D}$ & 6--9 & $11$ & 08 01 16 07 10 02 04 09 17 12 00 14 03 05\\
+$\mathsf{D}$ & 0--10 & $11$ & 10 01 0E 07 08 02 04 11 0F 00 0A 0C 03 05\\
+$\mathsf{D}$ & 4--10 & $11$ & 10 01 0E 07 08 02 04 11 0F 00 12 0C 03 05\\
+$\mathsf{D}$ & 5--10 & $11$ & 10 01 0E 07 08 02 04 11 0F 00 18 0C 03 05\\
+$\mathsf{D}$ & 2--11 & $11$ & 08 01 16 07 0E 02 04 09 17 06 0A 0C 03 05\\
+$\mathsf{D}$ & 4--11 & $11$ & 08 01 16 07 0E 02 04 09 17 06 0A 14 03 05\\
+$\mathsf{D}$ & 6--11 & $11$ & 08 01 16 07 0E 02 04 09 17 06 0A 1E 03 05\\
+$\mathsf{D}$ & 1--12 & $11$ & 1A 0B 04 01 16 13 07 1B 05 17 12 06 11 03\\
+$\mathsf{D}$ & 3--12 & $11$ & 04 01 16 07 0E 08 02 05 17 0A 0C 06 00 03\\
+$\mathsf{D}$ & 5--12 & $11$ & 08 01 0E 07 1A 19 0B 09 0F 1B 18 0A 05 03\\
+$\mathsf{D}$ & 1--13 & $11$ & 16 07 04 01 0E 02 08 17 05 0A 06 0C 03 00\\
+$\mathsf{D}$ & 3--13 & $11$ & 04 01 1A 0B 16 07 13 05 1B 17 06 12 03 11\\
+$\mathsf{D}$ & 6--13 & $11$ & 08 01 16 07 0E 0B 1F 09 17 0F 0A 1E 03 05\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The blocks at internal vertices of the trees}
+
+For $\bfw$, the pattern $122$ separates the first branch from the other two. Similarly, $121$ and $112$ separate the second and third branches, respectively, and $123$ separates all three. By \textbf{Lemma~\ref{groups}}, any of these partitions suffices. For instance, deleting $(0,9)$ in the first row below leaves all three ports intact, and the differences of the labels on these ports are $1,2,2$.
+
+\begin{center}
+\fontsize{9.7}{11.3}\selectfont
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}ccc>{\ttfamily}l@{}}
+\toprule
+Block & Lost & Pattern & \textnormal{Labels in vertex order, in hexadecimal}\\
+\midrule
+$\mathsf{F}$ & 0--9 & $122$ & 06 14 03 11 0F 0C 00 05 09 15 13 0E 02 07 01 04 0D 0B\\
+$\mathsf{F}$ & 1--9 & $122$ & 02 20 0E 2C 1A 10 04 08 1C 03 2E 12 06 0A 0C 00 18 1E 22 23\\
+$\mathsf{F}$ & 2--10 & $121$ & 03 0A 05 14 0F 1E 00 06 0C 0B 16 1F 01 07 04 02 0E 0D\\
+$\mathsf{F}$ & 3--10 & $121$ & 01 10 0D 2C 19 38 04 08 1C 11 0F 39 05 09 0C 00 18 1D 2D 2F\\
+$\mathsf{F}$ & 4--11 & $112$ & 01 08 07 16 0D 1C 02 04 0E 09 17 1E 03 05 06 00 0C 0F\\
+$\mathsf{F}$ & 5--11 & $112$ & 01 10 0D 2C 19 38 04 08 1C 11 2D 1B 05 09 0C 00 18 1D 39 3B\\
+$\mathsf{F}$ & 0--12 & $122$ & 0B 1A 02 01 0E 1C 10 08 04 1B 03 1E 12 0A 00 18 0C 06\\
+$\mathsf{F}$ & 2--12 & $121$ & 01 10 1F 19 0D 0E 08 04 1C 11 1B 0F 09 05 18 00 0C 1D\\
+$\mathsf{F}$ & 6--12 & $121$ & 01 20 0B 19 0D 0E 10 04 08 21 1B 0F 03 05 18 00 0C 09\\
+$\mathsf{F}$ & 0--13 & $122$ & 07 16 02 08 13 19 04 10 01 17 0A 1B 06 12 00 14 11 03\\
+$\mathsf{F}$ & 4--13 & $112$ & 01 02 0D 1C 0B 19 04 10 08 03 1D 1B 05 11 0C 00 18 09\\
+$\mathsf{F}$ & 7--13 & $112$ & 01 20 0D 0E 0B 19 04 10 08 21 0F 1B 05 03 0C 00 18 09\\
+$\mathsf{F}$ & 3--14 & $121$ & 01 08 07 15 0D 1C 02 04 0E 09 17 1D 03 05 06 00 0C 0F\\
+$\mathsf{F}$ & 6--14 & $121$ & 03 12 0F 0C 1B 18 06 0A 1E 13 0E 19 07 0B 1C 02 1A 1F\\
+$\mathsf{F}$ & 8--14 & $121$ & 03 12 0F 0C 1B 18 06 0A 1E 13 0E 19 07 0B 04 02 1A 1F\\
+$\mathsf{F}$ & 1--15 & $122$ & 03 12 06 14 0F 09 00 05 0C 13 16 0B 02 07 04 01 0D 0E\\
+$\mathsf{F}$ & 6--15 & $123$ & 05 00 0F 09 17 11 1D 03 1B 01 0B 15 0D 07 19 02 13 1F\\
+$\mathsf{F}$ & 7--15 & $123$ & 05 14 06 00 0F 09 0C 03 0A 15 02 0D 04 07 08 1C 0B 0E\\
+$\mathsf{F}$ & 5--16 & $112$ & 03 0A 05 14 0F 1D 00 06 0C 0B 15 1F 01 07 04 02 0E 0D\\
+$\mathsf{F}$ & 7--16 & $123$ & 07 04 0B 08 0D 19 02 0E 01 05 0A 1D 03 0F 00 06 11 09\\
+$\mathsf{F}$ & 8--16 & $112$ & 03 12 0F 0C 1B 18 06 0A 1E 13 0D 1A 07 0B 0E 02 08 1F\\
+$\mathsf{F}$ & 2--17 & $123$ & 05 14 06 00 0F 1B 0C 1D 09 15 02 1F 04 0D 08 1C 19 0B\\
+$\mathsf{F}$ & 4--17 & $112$ & 01 10 0D 0E 0B 19 04 08 1C 11 0F 1B 05 09 0C 00 18 1D\\
+$\mathsf{F}$ & 8--17 & $112$ & 01 02 0D 2C 0B 19 04 08 1C 03 2D 1B 05 09 0C 00 18 0F\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Checks on the resulting graphs}
+
+We enumerated the separating partitions of each of the three blocks and verified the labels in the preceding tables. We then applied the construction to the three graphs listed below. For $K_4$ and $K_1\vee C_5$, we verified an embedding after each single edge deletion. For $K_{3,3}$, we verified an embedding of the entire graph. In each case we checked that all vertex labels were distinct and that the labels of the ends of each remaining edge differed in exactly one coordinate.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Input & Vertices & Edges & Ladders & Deletion witnesses\\
+\midrule
+$K_4$ &6,626&9,939&39&9,939\\
+$K_1\vee C_5$ &11,386&17,079&67&17,079\\
+$K_{3,3}$ &10,704&16,056&63&\emph{intact}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies
+and perform some calculations. It was also used to improve the organization and clarity of the manuscript and
+to address potential inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{BFHKW} E.~Burjons, F.~Frei, E.~Hemaspaandra, D.~Komm and D.~Wehner,
+\Doi{10.4230/LIPIcs.MFCS.2019.78}{Finding optimal solutions with neighborly help}, \emph{Proc. MFCS 2019}, LIPIcs \textbf{138} (2019), article 78.
+\bibitem{GG} M.~R.~Garey and R.~L.~Graham, \Doi{10.1016/0095-8956(75)90067-2}{On cubical graphs}, \emph{J. Combin. Theory Ser. B} \textbf{18} (1975), 84--95.
+\bibitem{LS} M.~Livingston and Q.~F. Stout,
+\Doi{10.1016/0895-7177(88)90486-4}{Embeddings in hypercubes},
+\emph{Math. Comput. Modelling} \textbf{11} (1988), 222--227. See also \href{https://web.eecs.umich.edu/~qstout/pap/hypembed.pdf\#page=5}{the authors' version, p.~5}.
+\end{thebibliography}
+
+\end{document}
